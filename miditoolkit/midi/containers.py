@@ -32,7 +32,7 @@ class Note:
     @property
     def duration(self) -> int:
         """Get the duration of the note in ticks."""
-        return self.end - self.start
+        pass
 
 
 @dataclass
@@ -53,7 +53,7 @@ class Pedal:
 
     @property
     def duration(self) -> int:
-        return self.end - self.start
+        pass
 
 
 @dataclass
@@ -289,22 +289,15 @@ class Instrument:
         self.pedals = [] if pedals is None else pedals
 
     def remove_invalid_notes(self, verbose: bool = True) -> None:
-        warnings.warn(
-            "Call remove_notes_with_no_duration() instead.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return self.remove_notes_with_no_duration()
+        pass
 
     def remove_notes_with_no_duration(self) -> None:
         """Removes (inplace) notes whose end time is before or at their start time."""
-        for i in range(self.num_notes - 1, -1, -1):
-            if self.notes[i].start >= self.notes[i].end:
-                del self.notes[i]
+        pass
 
     @property
     def num_notes(self) -> int:
-        return len(self.notes)
+        pass
 
     def __repr__(self):
         return f"Instrument(program={self.program}, is_drum={self.is_drum}, name={self.name}) - {self.num_notes} notes"
@@ -341,42 +334,4 @@ class Instrument:
 def _key_name_to_key_number(key_string: str) -> int:
     # Create lists of possible mode names (major or minor)
     # Construct regular expression for matching key
-    pattern = re.compile(
-        # Start with any of A-G, a-g
-        "^(?P<key>[ABCDEFGabcdefg])"
-        # Next, look for #, b, or nothing
-        "(?P<flatsharp>[#b]?)"
-        # Allow for a space between key and mode
-        " ?"
-        # Next, look for any of the mode strings
-        "(?P<mode>(?:(?:" +
-        # Next, look for any of the major or minor mode strings
-        ")|(?:".join(MAJOR_NAMES + MINOR_NAMES)
-        + "))?)$"
-    )
-    # Match provided key string
-    result = re.match(pattern, key_string)
-    if result is None:
-        raise ValueError(f"Supplied key {key_string} is not valid.")
-    # Convert result to dictionary
-    result = result.groupdict()
-
-    # Map from key string to pitch class number
-    key_number = {"c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11}[
-        result["key"].lower()
-    ]
-    # Increment or decrement pitch class if a flat or sharp was specified
-    if result["flatsharp"]:
-        if result["flatsharp"] == "#":
-            key_number += 1
-        elif result["flatsharp"] == "b":
-            key_number -= 1
-    # Circle around 12 pitch classes
-    key_number = key_number % 12
-    # Offset if mode is minor, or the key name is lowercase
-    if result["mode"] in MINOR_NAMES or (
-        result["key"].islower() and result["mode"] not in MAJOR_NAMES
-    ):
-        key_number += 12
-
-    return key_number
+    pass

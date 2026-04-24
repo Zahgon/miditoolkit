@@ -6,10 +6,7 @@ def downsample(pianoroll, ori_resol, factor):
 
 
 def tochroma(pianoroll):
-    chroma = np.zeros((pianoroll.shape[0], 12))
-    for note in range(12):
-        chroma[:, note] = np.sum(pianoroll[:, note::12], axis=1)
-    return chroma
+    pass
 
 
 def pitch_padding(pianoroll, pitch_range, padding_range=(0, 127), value=0):
@@ -25,5 +22,4 @@ def pitch_padding(pianoroll, pitch_range, padding_range=(0, 127), value=0):
 
 
 def normalize(tensor):
-    res = (tensor - np.min(tensor)) / (np.max(tensor) - np.min(tensor))
-    return res
+    pass
